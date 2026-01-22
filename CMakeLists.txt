@@ -31,12 +31,14 @@ endif()
 set(SOURCES
     src/main.cpp
     src/AIInference.cpp
+    src/MouseController.cpp
 )
 
 # Header files
 set(HEADERS
     include/Types.h
     include/AIInference.h
+    include/MouseController.h
 )
 
 # Create executable

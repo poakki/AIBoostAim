@@ -20,6 +20,7 @@
 
 #include "Types.h"
 #include "AIInference.h"
+#include "MouseController.h"
 
 // Placeholder for screen capture (DXGI) - to be implemented
 namespace sunone {
@@ -160,12 +161,25 @@ int main(int argc, char* argv[]) {
         }
     }
 
+    // Demo: MouseController with PID
+    std::cout << "\n[MOUSE] Initializing MouseController...\n";
+    sunone::MouseConfig mouseConfig;
+    mouseConfig.sensitivity = 1.0f;
+    mouseConfig.smoothing = 0.3f;
+    mouseConfig.maxSpeed = 40.0f;
+    mouseConfig.deadzone = 2.0f;
+    mouseConfig.usePID = true;
+    mouseConfig.pidP = 0.6f;
+    mouseConfig.pidD = 0.15f;
+    
+    sunone::MouseController mouse(mouseConfig);
+    std::cout << "[MOUSE] MouseController ready (SendInput + PID)\n";
+
     std::cout << "\n[INFO] Framework test complete.\n"
               << "[INFO] Next steps:\n"
               << "    1. Integrate DXGI screen capture (ScreenCapture class)\n"
-              << "    2. Implement SerialMouse for Arduino communication\n"
-              << "    3. Add PID controller for smooth mouse movement\n"
-              << "    4. Build the main loop with proper timing\n";
+              << "    2. Build the main loop with proper timing\n"
+              << "    3. Add hotkey support (activation key)\n";
 
     return 0;
 }

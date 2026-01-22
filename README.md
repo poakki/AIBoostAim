@@ -96,8 +96,8 @@ for (const auto& det : detections) {
 
 - [x] **Step 1**: Screen Capture (DXGI) - *Architecture ready*
 - [x] **Step 2**: AI Inference (ONNX Runtime) - *Implemented*
-- [ ] **Step 3**: Serial Mouse (Arduino) - *Pending*
-- [ ] **Step 4**: PID Controller - *Pending*
+- [x] **Step 3**: Mouse Controller (SendInput + PID) - *Implemented*
+- [ ] **Step 4**: Main Loop Integration - *Pending*
 
 ## Model Compatibility
 
