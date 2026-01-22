@@ -3,13 +3,11 @@
 #include <memory>
 #include <vector>
 #include <string>
-#include <optional>
-#include <span>
-
-// ONNX Runtime headers
-#include <onnxruntime_cxx_api.h>
+#include <cstdint>
+#include <algorithm>
 
 #include "Types.h"
+#include <onnxruntime_cxx_api.h>
 
 namespace sunone {
 
@@ -62,12 +60,14 @@ public:
     /**
      * @brief Run inference on raw pixel data
      * @param pixels Raw pixel data (BGRA format)
+     * @param pixelCount Number of bytes in pixels array
      * @param width Frame width
      * @param height Frame height
      * @return Vector of detections
      */
     [[nodiscard]] std::vector<Detection> detect(
-        std::span<const uint8_t> pixels,
+        const uint8_t* pixels,
+        size_t pixelCount,
         int width,
         int height
     );
@@ -91,12 +91,14 @@ private:
     /**
      * @brief Preprocess image: resize, convert BGRA->RGB, normalize to 0-1
      * @param pixels Raw BGRA pixel data
+     * @param pixelCount Number of bytes
      * @param srcWidth Source image width
      * @param srcHeight Source image height
      * @return Preprocessed tensor data (CHW format, RGB, normalized)
      */
     [[nodiscard]] std::vector<float> preprocess(
-        std::span<const uint8_t> pixels,
+        const uint8_t* pixels,
+        size_t pixelCount,
         int srcWidth,
         int srcHeight
     );

@@ -1,6 +1,7 @@
 #include "MouseController.h"
 
 #include <algorithm>
+#include <cmath>
 
 namespace sunone {
 
